@@ -33,7 +33,7 @@ async function readKey(file: string, kind: string): Promise<Uint8Array> {
     text = await readFile(file, 'utf8')
   } catch (err) {
     const code = (err as NodeJS.ErrnoException).code
-    const hint = code === 'EACCES' ? ' (the container runs as uid 1000: chown 1000:1000 the key file)' : ' (run `make keys`)'
+    const hint = code === 'EACCES' ? ' (the container runs as uid 1000: chown 1000:1000 the key file)' : ' (run `./menu keys`)'
     throw new Error(`cannot read sealing ${kind} key ${file}: ${code ?? err}${hint}`)
   }
   const key = Buffer.from(text.trim(), 'base64')

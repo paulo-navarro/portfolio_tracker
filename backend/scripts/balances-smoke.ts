@@ -1,7 +1,7 @@
 /**
  * Fase 2 — as respostas das corretoras viram os saldos certos?
  *
- *   make smoke
+ *   ./menu smoke
  *
  * Só as funções puras de leitura, sobre as fixtures. Sem rede e sem banco.
  */

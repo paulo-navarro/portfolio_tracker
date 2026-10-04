@@ -1,4 +1,4 @@
--- O que o `make e2e` criou: portfólio "E2E" e as contas dele.
+-- O que o `./menu tools e2e` criou: portfólio "E2E" e as contas dele.
 delete from manual_holding where account_id in (select a.id from account a join portfolio p on p.id = a.portfolio_id where p.name = 'E2E');
 delete from account_sync where account_id in (select a.id from account a join portfolio p on p.id = a.portfolio_id where p.name = 'E2E');
 delete from account where portfolio_id in (select id from portfolio where name = 'E2E');

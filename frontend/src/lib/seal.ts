@@ -8,7 +8,7 @@
  * A libsodium é carregada só aqui, quando o formulário abre: o resto do app
  * não paga o peso dela.
  *
- * O fingerprint é sha256, igual ao do `make seal-account` (node:crypto), para
+ * O fingerprint é sha256, igual ao do `./menu tools seal-account` (node:crypto), para
  * a trava de chave duplicada valer pelos dois caminhos. Vem do @noble/hashes:
  * a libsodium padrão não tem sha256 (só a "sumo", bem maior), e o WebCrypto só
  * existe em contexto seguro, então pelo IP da LAN não existiria.

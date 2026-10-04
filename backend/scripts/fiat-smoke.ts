@@ -1,7 +1,7 @@
 /**
  * Investido calculado — os reais que entraram e saíram das corretoras.
  *
- *   make smoke
+ *   ./menu smoke
  *
  * A leitura da resposta da Binance (sobre a fixture), a sincronização com
  * corretora falsa e a conta da view, como app_worker, numa transação que volta

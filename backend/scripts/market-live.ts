@@ -2,7 +2,7 @@
  * Consulta de verdade os endpoints públicos (sem chave nenhuma) e mostra o que
  * o worker gravaria. Não é smoke: depende de rede e do mercado do momento.
  *
- *   make market-live TICKERS="BTC ETH HBAR"
+ *   ./menu tools market-live TICKERS="BTC ETH HBAR"
  */
 import { liveMarket } from '../src/worker/market.ts'
 

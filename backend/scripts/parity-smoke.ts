@@ -1,7 +1,7 @@
 /**
  * Fase 1 — as views fazem as contas da planilha?
  *
- *   make smoke
+ *   ./menu smoke
  *
  * Carrega a planilha de 21/09/2026 como uma coleta e lê as views como app_api.
  * Tudo numa transação que volta atrás.

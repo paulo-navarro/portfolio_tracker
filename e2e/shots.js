@@ -2,9 +2,9 @@
  * Capturas de todas as telas, desktop (1400px) e celular (390px, 2×), no tema
  * escolhido. Mede também se a página fica ocupada e se transborda.
  *
- *   make shots            (escuro)      make shots SCHEME=light
+ *   ./menu tools shots            (escuro)      ./menu tools shots SCHEME=light
  *
- * Usa o portfólio "Planilha (demo)" (make demo). Saída em e2e/out/.
+ * Usa o portfólio "Planilha (demo)" (./menu tools demo). Saída em e2e/out/.
  */
 const puppeteer = require('puppeteer')
 const BASE = 'http://frontend:5175'
@@ -19,7 +19,7 @@ const SCHEME = process.env.SCHEME || 'dark'
   page.on('pageerror', (e) => logs.push(`pageerror: ${e.message}`))
   await page.goto(`${BASE}/api/auth/dev`, { waitUntil: 'networkidle0' })
   const PID = await page.evaluate(async () => (await (await fetch('/api/portfolios')).json()).find((p) => p.name === 'Planilha (demo)')?.id)
-  if (!PID) throw new Error('sem o portfólio "Planilha (demo)": rode make demo')
+  if (!PID) throw new Error('sem o portfólio "Planilha (demo)": rode ./menu tools demo')
 
   const paths = { home: '/', portfolio: `/p/${PID}`, contas: `/p/${PID}/contas`, ajustes: '/ajustes' }
   for (const [name, w, h, mobile] of [['desktop', 1400, 1000, false], ['mobile', 390, 844, true]]) {

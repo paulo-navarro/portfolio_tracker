@@ -15,7 +15,7 @@ const apiTarget = process.env.API_PROXY_TARGET ?? 'http://localhost:3001'
  */
 function sealingPublicKey(): string {
   const file = process.env.SEALING_PUBLIC_KEY_FILE
-  if (!file) throw new Error('SEALING_PUBLIC_KEY_FILE is not set (run `make keys`)')
+  if (!file) throw new Error('SEALING_PUBLIC_KEY_FILE is not set (run `./menu keys`)')
   const key = readFileSync(file, 'utf8').trim()
   if (Buffer.from(key, 'base64').length !== 32) throw new Error(`${file} is not a 32-byte base64 key`)
   return key

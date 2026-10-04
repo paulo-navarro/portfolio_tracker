@@ -1,7 +1,7 @@
 /**
  * Worker. Coleta a cada COLLECT_INTERVAL_MIN minutos e sempre que chega um
  * NOTIFY: `account_pending` (a api cadastrou uma chave) ou `collect_now`
- * (`make collect`). Um ciclo por vez, garantido por advisory lock no banco.
+ * (`./menu collect`). Um ciclo por vez, garantido por advisory lock no banco.
  */
 import pg from 'pg'
 import { assertConfig, config } from '../config.ts'

@@ -1,7 +1,7 @@
 /**
  * Fase 5 — contas pela tela, de ponta a ponta, num Chrome headless.
  *
- *   make e2e
+ *   ./menu tools e2e
  *
  * Cadastra uma chave falsa da Binance pelo formulário e espera a Binance de
  * verdade recusar: só dá para ela recusar se o worker abriu o que o navegador

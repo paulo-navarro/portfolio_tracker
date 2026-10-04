@@ -118,8 +118,8 @@ services:
     depends_on:
       - api
 
-  # Ferramentas de dev: os smoke scripts (`make smoke`) e o cadastro de conta
-  # por script (`make seal-account`). Não sobe com o `make dev`: cada alvo roda
+  # Ferramentas de dev: os smoke scripts (`./menu smoke`) e o cadastro de conta
+  # por script (`./menu tools seal-account`). Não sobe com o `./menu dev`: cada alvo roda
   # um container descartável. Nunca existe em prod.
   #
   # Conecta como dono para montar fixture numa transação (e desfazer no fim) e
@@ -145,7 +145,7 @@ services:
   # O frontend-prod (nginx) é a única porta publicada, e só em loopback.
   #
   # Sem `:?` nas senhas: o compose interpola até os serviços de perfis
-  # inativos, e um `:?` aqui derrubaria o `make dev`. Quem barra senha fraca em
+  # inativos, e um `:?` aqui derrubaria o `./menu dev`. Quem barra senha fraca em
   # prod (do dono e dos roles) é o migrate, antes de api e worker subirem.
   db-prod:
     profiles: [prod]
@@ -201,7 +201,7 @@ services:
       # Sem default: o assertApiConfig recusa DEV_LOGIN=true em prod.
       DEV_LOGIN: ${DEV_LOGIN_PROD:-false}
       SECURE_COOKIES: ${SECURE_COOKIES:-true}
-      # 1 = só o nginx do container (make prod local); 2 com o nginx de borda na VPS.
+      # 1 = só o nginx do container (./menu prod local); 2 com o nginx de borda na VPS.
       TRUST_PROXY_HOPS: ${TRUST_PROXY_HOPS:-2}
       HIDE_BELOW_USD: ${HIDE_BELOW_USD:-}
       EGRESS_IP: ${EGRESS_IP:-}

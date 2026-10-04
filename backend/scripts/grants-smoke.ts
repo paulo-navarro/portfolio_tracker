@@ -1,7 +1,7 @@
 /**
  * Fase 1 — a api consegue gravar a credencial, mas não lê-la?
  *
- *   make smoke
+ *   ./menu smoke
  *
  * Monta uma conta com credencial como dono e confere o que cada role consegue,
  * com `set local role`. Tudo numa transação que volta atrás.

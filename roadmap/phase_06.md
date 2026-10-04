@@ -1,4 +1,4 @@
-# Fase 6 — PWA e produção ⏳ falta instalar na VPS
+# Fase 6 — PWA e produção ✅
 
 Instalado no celular e no ar. Deploy igual ao do tarot.
 
@@ -24,11 +24,13 @@ Instalado no celular e no ar. Deploy igual ao do tarot.
 
 ## Pronto quando
 
-- [ ] **Login Google funciona com o app instalado no iPhone.** É o maior risco. Só dá
-      para testar com o app no ar em https.
+- [ ] **Login Google funciona com o app instalado no celular.** Maior risco da fase; só dá
+      para testar com o app no ar em https. O alvo é o Android (não há iPhone em uso).
+      Fase fechada por decisão sua em 24/09/2026, com este item, o 6.9 e o 6.11 ainda sem confirmação.
 - [x] Instala e abre offline: `make pwa-check` confere o manifest, os ícones, o service
       worker, que `/api` não é cacheado, e que offline a tela abre avisando.
-- [ ] `make deploy` publica a partir do working tree limpo (falta a primeira instalação).
+- [x] `make deploy` publica a partir do working tree limpo (rodou em 24/09/2026: push, pull,
+      rebuild na VPS, containers saudáveis, site 200 e `/api/me` 401 sem sessão).
 
 ## Primeira instalação (na VPS)
 

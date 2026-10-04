@@ -1,7 +1,7 @@
 /**
  * Fase 6 — o app instala, guarda só a si mesmo e nunca cacheia /api.
  *
- *   make pwa-check
+ *   ./menu tools pwa-check
  *
  * Roda contra o **build de produção** servido pelo nginx com a CSP de verdade
  * (BASE), num Chrome headless que trata essa origem como segura.

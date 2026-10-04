@@ -1,7 +1,7 @@
 /**
  * Fase 3 — a api entrega cada coisa só para quem pode?
  *
- *   make smoke
+ *   ./menu smoke
  *
  * Por HTTP, contra a api de dev de verdade. A api grava (não dá para
  * desfazer numa transação), então o smoke cria usuários `smoke:*` e apaga tudo

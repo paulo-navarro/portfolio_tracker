@@ -1,5 +1,5 @@
 /**
- * O que os smoke scripts dividem. Rodam no container `smoke` (make smoke), que
+ * O que os smoke scripts dividem. Rodam no container `smoke` (./menu smoke), que
  * recebe duas URLs: a do dono, para montar fixture, e a do app_api, para
  * conferir o que a api vê de verdade.
  */
@@ -35,7 +35,7 @@ export function near(got: unknown, want: number, tol: number, what: string) {
 }
 
 export async function connect(url: string): Promise<pg.Client> {
-  assert(url, 'URL do banco vazia (rode pelo `make smoke`)')
+  assert(url, 'URL do banco vazia (rode pelo `./menu smoke`)')
   const client = new pg.Client({ connectionString: url })
   await client.connect()
   return client

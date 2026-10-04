@@ -33,7 +33,7 @@ export const config = {
   clientOrigin: (process.env.CLIENT_ORIGIN ?? '').replace(/\/$/, ''),
   // Quem pode entrar. Vazio em prod não sobe: o app é fechado.
   allowedEmails: list(process.env.ALLOWED_EMAILS),
-  // Entrar sem Google, como o usuário `dev:local` (o do `make seal-account`).
+  // Entrar sem Google, como o usuário `dev:local` (o do `./menu tools seal-account`).
   devLogin: process.env.DEV_LOGIN === 'true',
   // Cookie Secure exige HTTPS; ligado por default em prod.
   secureCookies: (process.env.SECURE_COOKIES ?? (isProduction ? 'true' : 'false')) === 'true',

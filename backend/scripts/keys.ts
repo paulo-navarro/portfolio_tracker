@@ -1,7 +1,7 @@
 /**
  * Gera o par de chaves de selagem (X25519) de cada ambiente.
  *
- *   make keys
+ *   ./menu keys
  *
  * Roda com o node puro (sem npm install): X25519 cru é exatamente o formato
  * de chave do crypto_box_seal da libsodium.

@@ -1,7 +1,7 @@
 /**
  * Fase 2 — a coleta grava o que deve, e só o que deve?
  *
- *   make smoke
+ *   ./menu smoke
  *
  * Coletas inteiras com corretoras e mercado falsos e um relógio parado, como
  * app_worker, numa transação que volta atrás.
@@ -17,11 +17,11 @@ const db = await connect(env.ownerUrl)
 const keys = await throwawayKeys()
 
 await inRollback(db, async () => {
-  // Coletas e ATHs de verdade que existam no dev (worker, make demo) não
+  // Coletas e ATHs de verdade que existam no dev (worker, ./menu tools demo) não
   // entram na conta. Tudo volta no rollback.
   await db.query('delete from run')
   await db.query('delete from asset')
-  // A coleta é global: contas que já existem (make demo, seal-account) sairiam
+  // A coleta é global: contas que já existem (./menu tools demo, seal-account) sairiam
   // junto. Removidas aqui, dentro da mesma transação que volta atrás.
   await db.query('update account set removed_at = now(), sealed_credentials = null where removed_at is null')
 

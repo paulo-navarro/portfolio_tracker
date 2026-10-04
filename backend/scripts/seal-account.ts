@@ -3,7 +3,7 @@
  * e a api vão fazer (fases 3 e 5): sela a chave com a chave pública, calcula o
  * fingerprint, grava como `pending` com o role app_api e manda o NOTIFY.
  *
- *   make seal-account KIND=binance LABEL=Binance
+ *   ./menu tools seal-account binance Binance
  *
  * A conta vai para o portfólio "Principal" do usuário de dev (google_sub
  * 'dev:local'), que o DEV_LOGIN da fase 3 também usa.
@@ -54,7 +54,7 @@ try {
   await db.query('notify account_pending')
   await db.query('commit')
   console.log(`conta ${label} (${kind}, …${apiKey.slice(-4)}) cadastrada como pending: ${account.rows[0].id}`)
-  console.log('acompanhe com `make logs`; a validação roda em segundos.')
+  console.log('acompanhe com `./menu logs`; a validação roda em segundos.')
 } catch (err) {
   await db.query('rollback').catch(() => {})
   if ((err as { code?: string }).code === '23505') {

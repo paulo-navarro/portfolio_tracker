@@ -1,7 +1,7 @@
 /**
  * Fase 2 — só chave de leitura passa?
  *
- *   make smoke
+ *   ./menu smoke
  *
  * As regras sobre as fixtures, e a validação de conta pendente de ponta a
  * ponta (selar, abrir, checar, ativar ou rejeitar) com corretoras falsas, como

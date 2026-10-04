@@ -1,7 +1,7 @@
 /**
  * Fase 0 — a infra está de pé?
  *
- *   make smoke
+ *   ./menu smoke
  */
 import { assert, check, connect, env, finish } from './lib.ts'
 
@@ -34,7 +34,7 @@ await check('app_api não é dono de nada', async () => {
 
 await check('worker vivo, com a chave de selagem certa', async () => {
   const { rows } = await api.query<{ age: number }>(`select extract(epoch from now() - seen_at)::int as age from worker_status`)
-  assert(rows.length === 1, 'worker nunca gravou sinal de vida (confira `make logs`)')
+  assert(rows.length === 1, 'worker nunca gravou sinal de vida (confira `./menu logs`)')
   assert(rows[0].age < 120, `último sinal há ${rows[0].age}s`)
   return `último sinal há ${rows[0].age}s`
 })

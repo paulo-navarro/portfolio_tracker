@@ -2,8 +2,8 @@
  * Dados de demonstração no dev: a planilha de 21/09/2026 como contas manuais,
  * no portfólio "Planilha (demo)" do usuário de dev.
  *
- *   make demo        cria (ou recria) e pede uma coleta
- *   make demo-clear  apaga tudo que o demo criou
+ *   ./menu tools demo        cria (ou recria) e pede uma coleta
+ *   ./menu tools demo-clear  apaga tudo que o demo criou
  *
  * O worker coleta as posições manuais ao vivo, então preço, 24h, 7d e ATH são
  * os de agora. O histórico dos dias anteriores sai dos fechamentos diários

@@ -176,7 +176,7 @@ export async function authRoutes(app: FastifyInstance) {
   })
 
   // Entrar sem Google, só em dev (o assertApiConfig recusa em prod). Entra como
-  // `dev:local`, o usuário do `make seal-account`.
+  // `dev:local`, o usuário do `./menu tools seal-account`.
   if (config.devLogin) {
     app.get('/api/auth/dev', loginLimit, async (request, reply) => {
       const userId = await upsertUser('dev:local', 'dev@localhost', 'Dev')
