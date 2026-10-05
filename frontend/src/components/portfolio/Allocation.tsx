@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Cell, Pie, PieChart, Tooltip } from 'recharts'
 import type { Position } from '../../lib/api.ts'
-import { brl, pct } from '../../lib/format.ts'
+import { brl, pct, usd } from '../../lib/format.ts'
 import { useCssVars } from '../../lib/useCssVars.ts'
 
 // Rosca com no máximo 6 fatias: as 5 maiores e "outros". Mais que isso não se
@@ -98,7 +98,8 @@ function SliceTip({ active, payload }: { active?: boolean; payload?: { payload: 
       <div className="tip-title">
         <span className="swatch" style={{ background: s.color }} aria-hidden /> {s.name}
       </div>
-      <div>{brl(s.brl)}</div>
+      <div>{usd(s.value)}</div>
+      <div className="tip-muted">{brl(s.brl)}</div>
       <div className="tip-muted">{pct(s.pct, 2)} da carteira</div>
     </div>
   )

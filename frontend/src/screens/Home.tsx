@@ -24,8 +24,8 @@ export function Home() {
           {owned.length > 1 && (
             <section className="hero">
               <div className="hero-label">Total dos meus portfólios</div>
-              <div className="hero-value">{brl(totalBrl)}</div>
-              <div className="hero-sub">{usd(totalUsd)}</div>
+              <div className="hero-value">{usd(totalUsd)}</div>
+              <div className="hero-sub">{brl(totalBrl)}</div>
             </section>
           )}
 
@@ -41,7 +41,8 @@ export function Home() {
                     </span>
                   )}
                 </div>
-                <div className="portfolio-card-value">{p.valueBrl === null ? 'sem coleta ainda' : brl(p.valueBrl)}</div>
+                <div className="portfolio-card-value">{p.valueBrl === null ? 'sem coleta ainda' : usd(p.valueUsd)}</div>
+                {p.valueBrl !== null && <div className="portfolio-card-sub">{brl(p.valueBrl)}</div>}
                 {p.valueBrl !== null && (
                   <div className="portfolio-card-deltas">
                     <span>

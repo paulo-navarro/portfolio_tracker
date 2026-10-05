@@ -97,8 +97,8 @@ function DayTip({ active, payload }: { active?: boolean; payload?: { payload: Hi
   return (
     <div className="tip">
       <div className="tip-title">{dayLong(p.day)}</div>
-      <div>{brl(p.valueBrl)}</div>
-      <div className="tip-muted">{usd(p.valueUsd)}</div>
+      <div>{usd(p.valueUsd)}</div>
+      <div className="tip-muted">{brl(p.valueBrl)}</div>
     </div>
   )
 }

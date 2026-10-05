@@ -1276,3 +1276,17 @@ a:focus-visible {
   padding-top: 16px;
   border-top: 1px solid var(--line);
 }
+
+/* Valor em US$ grande, com o equivalente em R$ numa linha menor embaixo. */
+.value-sub {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.portfolio-card-sub {
+  color: var(--text-2);
+  font-size: 14px;
+  margin-top: -4px;
+}

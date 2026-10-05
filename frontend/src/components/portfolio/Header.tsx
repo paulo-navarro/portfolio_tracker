@@ -5,14 +5,14 @@ import { useOnline } from '../../lib/offline.ts'
 import { useUpdatePortfolio } from '../../lib/queries.ts'
 import { Delta, ErrorBox, Notice } from '../ui.tsx'
 
-/** O número grande é o total em R$; logo abaixo, a distância do ATH. */
+/** O número grande é o total em US$, com o R$ logo abaixo; logo abaixo, a distância do ATH. */
 export function Header({ s }: { s: Summary }) {
   return (
     <section className="hero">
       <div className="hero-label">{s.name}</div>
-      <div className="hero-value">{brl(s.valueBrl)}</div>
+      <div className="hero-value">{usd(s.valueUsd)}</div>
       <div className="hero-sub">
-        {usd(s.valueUsd)}
+        {brl(s.valueBrl)}
         <span className="sep" aria-hidden>
           ·
         </span>

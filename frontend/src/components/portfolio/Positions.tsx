@@ -47,7 +47,10 @@ function PositionList({ positions }: { positions: Position[] }) {
                   </span>
                 )}
               </span>
-              <span className="position-value">{brl(p.valueBrl)}</span>
+              <span className="position-value">
+                {usd(p.valueUsd)}
+                <span className="value-sub">{brl(p.valueBrl)}</span>
+              </span>
               <Delta value={p.chg24h} className="position-delta" />
               <span className="position-ath">
                 <AthBar pctBelowAth={p.pctBelowAth} atAth={atAth(p)} />

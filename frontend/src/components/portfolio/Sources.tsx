@@ -1,5 +1,5 @@
 import type { Source } from '../../lib/api.ts'
-import { brl, qty } from '../../lib/format.ts'
+import { brl, qty, usd } from '../../lib/format.ts'
 
 const WALLET: Record<string, string> = {
   spot: 'spot',
@@ -23,6 +23,7 @@ export function Sources({ sources }: { sources: Source[] }) {
     <div className="sources">
       {[...byAccount.values()].map((rows) => {
         const total = rows.reduce((s, r) => s + (r.valueBrl === null ? 0 : Number(r.valueBrl)), 0)
+        const totalUsd = rows.reduce((s, r) => s + (r.valueUsd === null ? 0 : Number(r.valueUsd)), 0)
         return (
           <div key={rows[0].accountId} className="source">
             <div className="source-head">
@@ -30,7 +31,10 @@ export function Sources({ sources }: { sources: Source[] }) {
                 {rows[0].label}
                 {rows[0].stale && <span className="chip chip-warn">desatualizada</span>}
               </span>
-              <span className="source-total">{brl(total)}</span>
+              <span className="source-total">
+                {usd(totalUsd)}
+                <span className="value-sub">{brl(total)}</span>
+              </span>
             </div>
             <ul>
               {rows.map((r) => (
@@ -38,7 +42,10 @@ export function Sources({ sources }: { sources: Source[] }) {
                   <span className="source-ticker">{r.ticker}</span>
                   <span className="source-wallet">{WALLET[r.wallet] ?? r.wallet}</span>
                   <span className="source-qty">{qty(r.amount)}</span>
-                  <span className="source-value">{brl(r.valueBrl)}</span>
+                  <span className="source-value">
+                    {usd(r.valueUsd)}
+                    <span className="value-sub">{brl(r.valueBrl)}</span>
+                  </span>
                 </li>
               ))}
             </ul>
