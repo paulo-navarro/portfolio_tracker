@@ -91,7 +91,7 @@ Vai para a VPS `76.13.172.71`, atrás do nginx de borda com certificado, em
 (`127.0.0.1:8084`).
 
 ```bash
-# deploy: na raiz de ~/projects, `./menu deploy cripto` (push + pull + rebuild; recusa working tree sujo)
+# deploy: na raiz de ~/projects/workspace, `./menu deploy cripto` (push + pull + rebuild; recusa working tree sujo)
 ./menu vps logs       # logs de lá
 ./menu db prod-backup  # dump da produção para backups/
 ./menu vps key        # manda a chave de selagem de produção (uma vez)
