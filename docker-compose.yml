@@ -16,6 +16,7 @@ x-db-env: &db-env
 services:
   # ── Dev ────────────────────────────────────────────
   db:
+    init: true
     profiles: [dev]
     image: postgres:18-alpine
     container_name: cripto-db
@@ -35,6 +36,7 @@ services:
       retries: 10
 
   migrate:
+    init: true
     profiles: [dev]
     container_name: cripto-migrate
     build:
@@ -53,6 +55,7 @@ services:
         condition: service_healthy
 
   api:
+    init: true
     profiles: [dev]
     container_name: cripto-api
     build:
@@ -79,6 +82,7 @@ services:
         condition: service_completed_successfully
 
   worker:
+    init: true
     profiles: [dev]
     container_name: cripto-worker
     build:
@@ -101,6 +105,7 @@ services:
         condition: service_completed_successfully
 
   frontend:
+    init: true
     profiles: [dev]
     container_name: cripto-frontend
     build:
@@ -126,6 +131,7 @@ services:
   # como app_api para fazer o que a api faz. Não monta a chave privada: o que
   # abre credencial nos smokes usa um par de chaves descartável.
   tools:
+    init: true
     profiles: [tools]
     build:
       context: ./backend
@@ -148,6 +154,7 @@ services:
   # inativos, e um `:?` aqui derrubaria o `./menu dev`. Quem barra senha fraca em
   # prod (do dono e dos roles) é o migrate, antes de api e worker subirem.
   db-prod:
+    init: true
     profiles: [prod]
     image: postgres:18-alpine
     container_name: cripto-db-prod
@@ -166,6 +173,7 @@ services:
       retries: 5
 
   migrate-prod:
+    init: true
     profiles: [prod]
     container_name: cripto-migrate-prod
     build:
@@ -183,6 +191,7 @@ services:
     restart: "no"
 
   api-prod:
+    init: true
     profiles: [prod]
     container_name: cripto-api-prod
     build:
@@ -219,6 +228,10 @@ services:
       start_period: 20s
 
   worker-prod:
+    init: true
+    # sem porta: o worker grava o heartbeat em worker_status (seen_at) e a API mostra; se o processo cai, o restart sobe de novo
+    healthcheck:
+      disable: true
     profiles: [prod]
     container_name: cripto-worker-prod
     build:
@@ -243,6 +256,13 @@ services:
     restart: unless-stopped
 
   frontend-prod:
+    init: true
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1/ || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
     profiles: [prod]
     container_name: cripto-frontend-prod
     build:
